@@ -678,13 +678,13 @@ class SvgUploadHandler
     /**
      * Disables SVG srcset.
      *
-     * @param  array  $imageMeta  The image metadata.
+     * @param  array|false  $imageMeta  The image metadata, false when the attachment has none.
      * @param  array  $sizeArray  The size array.
      * @param  string  $imageSrc  The image source.
      * @param  int  $attachmentId  The attachment ID.
-     * @return array The updated image metadata.
+     * @return array|false The updated image metadata.
      */
-    public function disableSvgSrcset(array $imageMeta, array $sizeArray, string $imageSrc, int $attachmentId): array
+    public function disableSvgSrcset(array|false $imageMeta, array $sizeArray, string $imageSrc, int $attachmentId): array|false
     {
         if (get_post_mime_type($attachmentId) === 'image/svg+xml' && is_array($imageMeta)) {
             $imageMeta['sizes'] = [];

@@ -613,6 +613,20 @@ final class SvgUploadHandlerTest extends PolyfillTestCase
         unset($GLOBALS['allow_svg_test_attached_file'], $GLOBALS['allow_svg_test_deleted_attachments']);
     }
 
+    public function test_disable_svg_srcset_passes_false_image_meta_through(): void
+    {
+        $result = $this->handler->disableSvgSrcset(false, [100, 100], 'image.svg', 1);
+
+        $this->assertFalse($result);
+    }
+
+    public function test_disable_svg_srcset_empties_the_sizes_of_an_svg(): void
+    {
+        $result = $this->handler->disableSvgSrcset(['sizes' => ['thumbnail' => []]], [100, 100], 'image.svg', 1);
+
+        $this->assertSame(['sizes' => []], $result);
+    }
+
     /**
      * Writes a file for get_attached_file() to return.
      */
