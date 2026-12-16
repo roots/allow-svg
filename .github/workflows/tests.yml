@@ -86,6 +86,14 @@ jobs:
       - name: Install wp-env
         run: npm install -g @wordpress/env
 
+      # Docker Hub rate-limits anonymous pulls from shared runners, and fork PRs
+      # can't use a login secret
+      - name: Pull Docker images through mirror.gcr.io
+        run: |
+          jq '. + {"registry-mirrors": ["https://mirror.gcr.io"]}' /etc/docker/daemon.json > "$RUNNER_TEMP/daemon.json"
+          sudo mv "$RUNNER_TEMP/daemon.json" /etc/docker/daemon.json
+          sudo systemctl restart docker
+
       - name: Start WordPress environment
         run: npx wp-env start
 
@@ -124,6 +132,14 @@ jobs:
 
       - name: Install Playwright browsers
         run: npx playwright install chromium
+
+      # Docker Hub rate-limits anonymous pulls from shared runners, and fork PRs
+      # can't use a login secret
+      - name: Pull Docker images through mirror.gcr.io
+        run: |
+          jq '. + {"registry-mirrors": ["https://mirror.gcr.io"]}' /etc/docker/daemon.json > "$RUNNER_TEMP/daemon.json"
+          sudo mv "$RUNNER_TEMP/daemon.json" /etc/docker/daemon.json
+          sudo systemctl restart docker
 
       - name: Start WordPress environment
         run: npx wp-env start
