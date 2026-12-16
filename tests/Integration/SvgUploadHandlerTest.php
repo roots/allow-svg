@@ -613,11 +613,21 @@ final class SvgUploadHandlerTest extends PolyfillTestCase
         unset($GLOBALS['allow_svg_test_attached_file'], $GLOBALS['allow_svg_test_deleted_attachments']);
     }
 
-    public function test_disable_svg_srcset_passes_false_image_meta_through(): void
+    public static function missingImageMetaProvider(): array
     {
-        $result = $this->handler->disableSvgSrcset(false, [100, 100], 'image.svg', 1);
+        return [
+            'false from wp_get_attachment_metadata()' => [false],
+            'empty string from get_post_meta()' => [''],
+            'null' => [null],
+        ];
+    }
 
-        $this->assertFalse($result);
+    #[DataProvider('missingImageMetaProvider')]
+    public function test_disable_svg_srcset_passes_missing_image_meta_through(mixed $imageMeta): void
+    {
+        $result = $this->handler->disableSvgSrcset($imageMeta, [100, 100], 'image.svg', 1);
+
+        $this->assertSame($imageMeta, $result);
     }
 
     public function test_disable_svg_srcset_empties_the_sizes_of_an_svg(): void
