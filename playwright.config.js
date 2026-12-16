@@ -21,6 +21,9 @@ module.exports = {
   projects: [
     {
       name: 'chromium',
+      use: {
+        channel: 'chrome',
+      },
     },
   ],
 
