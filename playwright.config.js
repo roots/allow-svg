@@ -16,6 +16,9 @@ module.exports = {
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
+    // WordPress 7.0+ admin view transitions can stall rendering after some
+    // navigations in headless Chrome
+    reducedMotion: 'reduce',
   },
 
   projects: [
