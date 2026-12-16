@@ -53,7 +53,7 @@ test.describe('SVG Plugin Functionality Tests', () => {
 
     // Navigate to media library
     await page.goto('/wp-admin/upload.php');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
 
     // Verify media library loads without errors
     await expect(page.locator('h1.wp-heading-inline')).toBeVisible();
@@ -94,7 +94,7 @@ test.describe('SVG Plugin Functionality Tests', () => {
 
     // Test that we can access the media upload page without errors
     await page.goto('/wp-admin/media-new.php');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
 
     const uploadPageTitle = await page.locator('h1').textContent();
     expect(uploadPageTitle).toContain('Upload');
@@ -106,7 +106,7 @@ test.describe('SVG Plugin Functionality Tests', () => {
     // they don't execute scripts in the browser context
 
     await page.goto('/wp-admin/upload.php');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
 
     // Set up a script execution detector
     let scriptExecuted = false;
@@ -141,7 +141,7 @@ test.describe('SVG Plugin Functionality Tests', () => {
 
   test('should handle media library navigation and views', async ({ page }) => {
     await page.goto('/wp-admin/upload.php');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
 
     // Test different view modes if available
     const gridViewButton = page.locator('.view-switch .view-grid');
@@ -182,19 +182,19 @@ test.describe('SVG Plugin Functionality Tests', () => {
 
     // Test posts page
     await page.goto('/wp-admin/edit.php');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     await expect(page.locator('h1.wp-heading-inline')).toBeVisible();
     console.log('✅ Posts page accessible');
 
     // Test pages
     await page.goto('/wp-admin/edit.php?post_type=page');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     await expect(page.locator('h1.wp-heading-inline')).toBeVisible();
     console.log('✅ Pages accessible');
 
     // Test plugins page
     await page.goto('/wp-admin/plugins.php');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     await expect(page.locator('h1.wp-heading-inline')).toBeVisible();
 
     // Verify our plugin is listed and active
