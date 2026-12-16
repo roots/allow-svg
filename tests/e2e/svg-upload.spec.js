@@ -23,14 +23,14 @@ test.describe('SVG Upload Functionality', () => {
 
     // Navigate to media library to see uploaded files
     await page.goto('/wp-admin/upload.php');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
 
     // Get count of existing media items
     const initialCount = await page.locator('.attachment').count();
 
     // Use the media uploader - try the modern block-based uploader
     await page.goto('/wp-admin/media-new.php');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
 
     // Look for the file input and upload form
     const fileInput = page.locator('#async-upload');
@@ -48,7 +48,7 @@ test.describe('SVG Upload Functionality', () => {
       await uploadForm.evaluate(form => form.submit());
 
       // Wait for the upload to complete
-      await page.waitForLoadState('networkidle');
+      await page.waitForLoadState('load');
       await page.waitForTimeout(3000);
 
       // Check for errors
@@ -64,7 +64,7 @@ test.describe('SVG Upload Functionality', () => {
 
     // Navigate back to media library to verify we can see SVG files
     await page.goto('/wp-admin/upload.php');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
 
     // Check that we can view media library without errors
     await expect(page.locator('h1.wp-heading-inline')).toBeVisible();
@@ -152,7 +152,7 @@ test.describe('SVG Upload Functionality', () => {
   test('should open SVG in media modal and display correctly', async ({ page }) => {
     // Go to media library and check for existing media
     await page.goto('/wp-admin/upload.php?mode=grid');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     
     // Check for any media items
     const mediaCount = await page.locator('.attachment').count();
